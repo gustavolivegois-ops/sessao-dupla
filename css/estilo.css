@@ -158,6 +158,7 @@ dialog.p{width:min(460px,calc(100vw - 24px))}
 .notas b{font:400 1.7rem/1 Dela;display:block}
 dl.fic{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0}dl.fic dt{color:var(--suave)}dl.fic dd{margin:0}
 .est{display:flex;gap:2px}.est button{border:0;background:none;font-size:1.7rem;line-height:1;padding:4px;min-width:40px;min-height:44px;color:var(--linha)}.est button.on{color:var(--verm)}:root[data-tema=escuro] .est button.on{color:var(--dv)}
+.ou{display:flex;align-items:center;gap:12px;color:var(--suave);font-size:.9rem;max-width:none}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--linha)}
 .form{display:grid;gap:14px}.erro{color:var(--link);font-weight:600;margin:0}
 .lk{background:none;border:0;padding:6px 0;text-decoration:underline;color:var(--link);font-weight:600}
 .trilho{display:grid;grid-auto-flow:column;grid-auto-columns:130px;gap:14px;overflow-x:auto;padding-bottom:10px}
