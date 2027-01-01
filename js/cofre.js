@@ -12,7 +12,7 @@ const Cofre=(()=>{
   // sessão: guarda a chave como objeto não exportável do navegador
   const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('sessao-dupla',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
   async function sess(op,v){try{const d=await idb();return await new Promise((ok,no)=>{const t=d.transaction('s',op==='get'?'readonly':'readwrite').objectStore('s'),r=op==='get'?t.get('x'):op==='put'?t.put(v,'x'):t.delete('x');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}catch{return null}}
-  const reg=n=>LS.get(chaveLS(n),null);
+  const reg=n=>LS.get(chaveLS(n),null),reservado=n=>/^google \d/.test(norm(n));
   // confere a forma do perfil que vem de cópia ou do Drive antes de usar
   function limpar(p,nome){const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},ks=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.length<200).slice(0,20000):[],f={};
     for(const[k,x]of Object.entries(o(p.filmes)))if(k!=='__proto__'&&x&&typeof x==='object'){const y={};if(x.v)y.v=1;if(+x.n>0)y.n=Math.min(5,+x.n);if(typeof x.c==='string')y.c=x.c.slice(0,2000);if(+x.d)y.d=+x.d;if(+x.u)y.u=+x.u;f[k]=y}
@@ -25,7 +25,7 @@ const Cofre=(()=>{
     fila=fila.catch(()=>{}).then(async()=>{const r=LS.get(ls,null);if(!r)return;const c=await cifrar(k,foto,ls);if(!LS.set(ls,{...r,...c}))throw new Error('Sem espaço no navegador para salvar.')});return fila}
   return{
     ok:!!(globalThis.crypto&&crypto.subtle),get p(){return atual},existe:n=>!!reg(n),
-    async criar(n,senha,fica){n=n.trim();if(reg(n))throw new Error('Já existe um perfil com esse nome neste navegador.');const sal=crypto.getRandomValues(new Uint8Array(16)),k=await derivar(senha,sal),ls=chaveLS(n),p=vazio(n);
+    async criar(n,senha,fica){n=n.trim();if(reservado(n))throw new Error('Escolha outro nome.');if(reg(n))throw new Error('Já existe um perfil com esse nome neste navegador.');const sal=crypto.getRandomValues(new Uint8Array(16)),k=await derivar(senha,sal),ls=chaveLS(n),p=vazio(n);
       if(!LS.set(ls,{v:1,sal:b64(sal),it:IT,...await cifrar(k,p,ls)}))throw new Error('Este navegador não deixa salvar dados. Saia da janela anônima e tente de novo.');atual=p;chave=k;if(fica)await sess('put',{n,k})},
     async entrar(n,senha,fica){const r=reg(n.trim());let p,k;if(r){k=await derivar(senha,un(r.sal),r.it);try{p=await abrir(k,r,chaveLS(n))}catch{}}
       if(!p)throw new Error('Nome ou senha não conferem neste navegador.');atual=p;chave=k;if(fica)await sess('put',{n:p.nome,k})},
@@ -34,6 +34,13 @@ const Cofre=(()=>{
     chaveLS,idDe,limpar,gravar,gravarLocal,
     async localGoogle(sub){if(atual?.gid===sub)return atual;const s=await sess('get'),id='google '+sub;const r=reg(id);if(!r||s?.n!==id)return null;try{return await abrir(s.k,r,chaveLS(id))}catch{return null}},
     async entrarGoogle(p){const id='google '+p.gid,ls=chaveLS(id),k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);if(!LS.set(ls,{v:1,g:1,...await cifrar(k,p,ls)}))throw new Error('Este navegador não deixa salvar dados. Saia da janela anônima e tente de novo.');atual=p;chave=k;await sess('put',{n:id,k})},
+    async renomear(n){ // troca o apelido; no perfil com senha, o nome de entrar muda junto
+      n=String(n).trim().replace(/\s+/g,' ').slice(0,40);if(!norm(n))throw new Error('Escreva um apelido com letras ou números.');if(n===atual.nome)return;
+      if(atual.gid){atual.nome=n;return gravar()}
+      if(reservado(n))throw new Error('Escolha outro apelido.');const a=idDe(atual),b=chaveLS(n);if(a!==b&&LS.get(b,null))throw new Error('Já existe um perfil com esse nome neste navegador.');
+      await fila.catch(()=>{});const r=LS.get(a,null),velho=atual.nome;if(!r)throw new Error('Não achei o perfil neste navegador. Entre de novo.');atual.nome=n;
+      if(!LS.set(b,{...r,...await cifrar(chave,atual,b)})){atual.nome=velho;throw new Error('Sem espaço no navegador para salvar.')}
+      if(a!==b)try{localStorage.removeItem(a)}catch{}const s=await sess('get');if(s)await sess('put',{n,k:chave})},
     async sair(){await fila.catch(()=>{});if(atual?.gid){try{localStorage.removeItem(idDe(atual))}catch{}Google.esquecer()}atual=chave=null;await sess('del')},
     async apagar(){const n=idDe(atual);Google.esquecer();await fila.catch(()=>{});try{localStorage.removeItem(n)}catch{}atual=chave=null;await sess('del')},
     async copia(){await fila;return JSON.stringify({app:'sessao-dupla',nome:atual.nome,...reg(atual.nome)})},
