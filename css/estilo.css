@@ -232,3 +232,8 @@ body[data-v=trailers] footer:not(.fp){display:none}
 .so-cel{display:none}@media(max-width:900px){.so-cel{display:inline-flex}}
 .gn.gdn{text-align:left;padding:0;height:52px;min-height:0;line-height:1.15;font-size:.86rem;display:flex;align-items:flex-end;gap:5px;overflow-wrap:normal}.gdn span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gdn b{color:var(--link)}.gdn[aria-pressed=true] b{color:inherit}@media(max-width:860px){.gn.gdn{font-size:.76rem}}
 @media(max-width:860px){.gfi .po.ja::after{content:"✓";right:2px;top:2px;padding:2px 4px}}
+/* ---- onde assistir ---- */
+.abs{display:flex;gap:22px;border-bottom:2px solid var(--linha);margin:16px 0 18px}.abs button{border:0;background:none;padding:10px 0;font-weight:700;font-size:1.05rem;color:var(--suave);border-bottom:4px solid transparent;margin-bottom:-2px}.abs button[aria-selected=true]{color:var(--tinta);border-color:var(--link)}
+.onde h3{font-size:1.15rem;margin:22px 0 8px}.onde h3:first-child{margin-top:0}.onde .me{margin:10px 0 6px}.svs{display:flex;flex-wrap:wrap;gap:8px}
+.sv{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border-radius:8px;background:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linha);color:var(--tinta);font-weight:600;text-decoration:none}.sv:hover{background:var(--amarelo2)}.sv.meu{box-shadow:inset 0 0 0 2px var(--tinta)}.sv.sim{background:var(--des);color:var(--sdes);box-shadow:none}.sv.sim:hover{filter:brightness(1.15)}.sv.jw{margin-top:10px}
+.sas{margin-top:22px}.sas summary{cursor:pointer;font-weight:600;padding:8px 0}.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px}.svc .cx{display:flex;gap:8px;align-items:center;min-height:36px}
