@@ -9,10 +9,11 @@ const Partilha=(()=>{
     if(cache.has(f.k))return cache.get(f.k);let i=null;
     const L=[];if(f.img){if(/cdn\.myanimelist/.test(f.img))L.push(f.img.replace(/l?\.(jpg|webp)$/,'l.$1'));if(/media-amazon/.test(f.img))L.push(f.img.replace(/\._V1_.*(\.\w+)$/,'._V1_SX800$1'));L.push(f.img)}
     for(const u of L)if(!i)i=await tenta(u).catch(()=>null);
-    if(!i&&!f.tipo){try{if(!PT[f.k]){const w=new Promise(r=>{const h=e=>{if(e.detail.includes(f)){document.removeEventListener('completado',h);r()}};document.addEventListener('completado',h);setTimeout(r,7000)});completar([f]);await w}const t=PT[f.k]?.[3];
-      if(t){const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=original&pilicense=any&titles='+encodeURIComponent(t)),p=Object.values((await r.json()).query?.pages||{})[0]?.original;if(p&&p.height>p.width*1.15&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(p.source))i=await tenta(p.source).catch(()=>null)}}catch{}
+    if(!i&&!f.tipo){try{if(!PT[f.k]){const w=new Promise(r=>{const h=e=>{if(e.detail.includes(f)){document.removeEventListener('completado',h);r()}};document.addEventListener('completado',h);setTimeout(r,7000)});completar([f]);await w}let larga='';
+      for(const[l,t]of[['en',PT[f.k]?.[3]],['pt',PT[f.k]?.[2]]]){if(!t||i)continue;const r=await fetch(`https://${l}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=original&pilicense=any&titles=`+encodeURIComponent(t)),p=Object.values((await r.json()).query?.pages||{})[0]?.original;if(!p||!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(p.source))continue;if(p.height>p.width*1.15)i=await tenta(p.source).catch(()=>null);else if(l==='en')larga=p.source}
+      if(!i&&larga)i=await tenta(larga).catch(()=>null)}catch{}
       const u=poster(f,1);if(!i&&/wikimedia/.test(u))i=await tenta(u).catch(()=>null)}
-    if(!i){const cs=getComputedStyle(document.documentElement),s=desenho(f.tipo?{...f,g:[],t:f.t}:f).match(/<svg.*<\/svg>/)[0].replace(/var\((--\w+)\)/g,(m,v)=>v==='--f'?m:cs.getPropertyValue(v).trim()||'#ffc917'),bg=s.match(/background:([^;]+)/)[1];i=await abre('data:image/svg+xml,'+encodeURIComponent(s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" ').replace('<g ',`<style>.f{fill:${bg}}</style><rect width="120" height="180" fill="${bg}"/><g `)),0).catch(()=>null);if(i)i.dz=1}
+    if(!i){const cs={'--des':'#ffc917','--sdes':'#3a0709','--verm':'#d0141c','--dv':'#ffc917','--clara':'#fff0c4','--verm2':'#a50d14'},s=desenho(f.tipo?{...f,g:[],t:f.t}:f).match(/<svg.*<\/svg>/)[0].replace(/var\((--\w+)\)/g,(m,v)=>v==='--f'?m:cs[v]||'#ffc917'),bg=s.match(/background:([^;]+)/)[1];i=await abre('data:image/svg+xml,'+encodeURIComponent(s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" ').replace('<g ',`<style>.f{fill:${bg}}</style><rect width="120" height="180" fill="${bg}"/><g `)),0).catch(()=>null);if(i)i.dz=1}
     if(i)cache.set(f.k,i);return i}
   /* ---- peças de desenho ---- */
   const DELA='"Dela",sans-serif',INS='"Instr",sans-serif';
@@ -32,9 +33,10 @@ const Partilha=(()=>{
   async function desenhaTitulo(cv,f,o){const T=TEMAS[o.tema][1],st=o.fmt==='story',W=1080,H=st?1920:1350,c=cv.getContext('2d');const img=o.img||await capa(f);cv.width=W;cv.height=H;c.textBaseline='alphabetic';
     const x=fl(f.k)||{},viu=!!(x.v||x.n),n=x.n||0,txt=o.txt.trim(),de_=!f.tipo&&f.d?dirs(f).slice(0,2).join(' e '):f.tipo==='serie'?'série':f.tipo==='anime'?'anime':'';
     const sub=[f.y||'',f.tipo?de_:de_&&'de '+de_].filter(Boolean).join(', '),nome=P()?.nome||'',frase=nome?nome+(viu?' assistiu':' quer assistir'):viu?'Assisti':'Quero assistir';
+    const iw=img?img.naturalWidth||img.width:2,ih=img?img.naturalHeight||img.height:3,pr=ih<iw*1.1?Math.max(.6,ih/iw):1.5;
     if(st){
-      const bx=80,bw=W-160;c.font=`500 41px ${INS}`;const rl=txt?corta(c,quebra(c,txt,bw-130),9,bw-130):[],tt=titulo(c,T_(f),bw-120,txt?76:88,40,txt?2:3),py=0;let pw=txt?520:620,ph,by,t0,ys,yE,pic,fim;
-      const mede=()=>{ph=pw*1.5;by=ph*.56;t0=ph+54+tt.s*.8;ys=t0+tt.L.length*tt.s*1.14-tt.s*.35;yE=ys+34;pic=yE+34+(n?112:0)+34;fim=pic+(rl.length?70+rl.length*56+18:44)+92};mede();while(fim>1500&&pw>340){pw-=20;mede()}
+      const bx=80,bw=W-160;c.font=`500 41px ${INS}`;const rl=txt?corta(c,quebra(c,txt,bw-130),9,bw-130):[],tt=titulo(c,T_(f),bw-120,txt?76:88,40,txt?2:3),py=0;let pw=pr<1.5?800:txt?520:620,ph,by,t0,ys,yE,pic,fim;
+      const mede=()=>{ph=pw*pr;by=ph*.56;t0=ph+54+tt.s*.8;ys=t0+tt.L.length*tt.s*1.14-tt.s*.35;yE=ys+34;pic=yE+34+(n?112:0)+34;fim=pic+(rl.length?70+rl.length*56+18:44)+92};mede();while(fim>1500&&pw>340){pw-=20;mede()}
       const dy=Math.round((H-fim)/2);raios(c,W,H,W/2,dy+ph*.5,T);c.save();c.translate(0,dy);bilhete(c,bx,by,bw,fim-by,pic,T);
       c.save();c.translate(W/2,py+ph/2);c.rotate(-.035);c.fillStyle=T.som;c.beginPath();c.roundRect(-pw/2+20,-ph/2+20,pw,ph,18);c.fill();foto(c,img,-pw/2,-ph/2,pw,ph,18);c.restore();
       c.textAlign='center';c.fillStyle=T.tinta;c.font=`400 ${tt.s}px ${DELA}`;linhas(c,tt.L,W/2,t0,tt.s*1.14);c.fillStyle=T.suave;c.font=`500 37px ${INS}`;c.fillText(corta(c,quebra(c,sub,bw-120),1,bw-120)[0]||'',W/2,ys+14);
@@ -42,7 +44,7 @@ const Partilha=(()=>{
       let y=pic+84;if(rl.length){c.textAlign='left';c.fillStyle=T.tinta;c.font=`500 41px ${INS}`;y=linhas(c,rl,bx+65,y,56)+18}else y=pic+60;
       c.fillStyle=T.suave;c.textAlign='left';c.font=`600 34px ${INS}`;const yb=fim-50;c.fillText(cabe(c,frase,430),bx+65,yb);marca(c,bx+bw-65,yb,34,T,'right');c.restore();
     }else{
-      const bx=60,bw=W-120,pw=txt?410:450,ph=pw*1.5,px=110,py=0,by=120,pic=ph+64,tx=px+pw+56,tw=bx+bw-50-tx;c.font=`500 39px ${INS}`;const rl=txt?corta(c,quebra(c,txt,bw-120),6,bw-120):[],fim=pic+(rl.length?56+rl.length*54+14:36)+96,dy=Math.round((H-fim)/2);raios(c,W,H,330,dy+ph/2,T);c.save();c.translate(0,dy);bilhete(c,bx,by,bw,fim-by,pic,T);
+      const bx=60,bw=W-120,pw=pr<1.5||txt?410:450,ph=pw*pr,px=110,by=pr<1.5?0:120,py=pr<1.5?60:0,pic=Math.max(ph+py,by+430)+64,tx=px+pw+56,tw=bx+bw-50-tx;c.font=`500 39px ${INS}`;const rl=txt?corta(c,quebra(c,txt,bw-120),6,bw-120):[],fim=pic+(rl.length?56+rl.length*54+14:36)+96,dy=Math.round((H-fim)/2);raios(c,W,H,330,dy+ph/2,T);c.save();c.translate(0,dy);bilhete(c,bx,by,bw,fim-by,pic,T);
       c.save();c.translate(px+pw/2,py+ph/2);c.rotate(-.03);c.fillStyle=T.som;c.beginPath();c.roundRect(-pw/2+16,-ph/2+16,pw,ph,16);c.fill();foto(c,img,-pw/2,-ph/2,pw,ph);c.restore();
       const tt=titulo(c,T_(f),tw,66,34,4);c.textAlign='left';c.fillStyle=T.tinta;let y=linhas(c,tt.L,tx,by+66+tt.s*.5,tt.s*1.14);c.fillStyle=T.suave;c.font=`500 32px ${INS}`;y=linhas(c,corta(c,quebra(c,sub,tw),2,tw),tx,y+4,42);if(n)estrelas(c,n,tx,y+38,Math.min(34,tw/10.8),T);
       c.fillStyle=T.tinta;c.font=`500 39px ${INS}`;linhas(c,rl,bx+60,pic+76,54);
