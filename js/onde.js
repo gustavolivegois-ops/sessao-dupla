@@ -58,7 +58,7 @@ const Onde=(()=>{
   function pintar(el,f,R){const t=T(f),m=meus(),D=R.d||new Map(),velho=f.y&&f.y<1990,ord=['meus',...(velho?['cult','gratis','assina','loja']:['assina','cult','gratis','loja'])];
     const ir=s=>D.get(s.id)||s.u(t);let h='';
     if(R.b)h+=R.b.L.length?`<h3>No Brasil agora</h3>${R.b.L.map(([n,L])=>`<p class="me">${n}</p><div class="svs">${L.map(x=>a(x.s?ir(x.s):R.b.u||jw(t),esc(x.n),'sim'+(x.s&&m.has(x.s.id)?' meu':''))).join('')}</div>`).join('')}<p class="me">Dados do JustWatch, pela TMDB.</p>`:'<p><b>Nenhum streaming do Brasil tem este título agora.</b> Os botões abaixo procuram mesmo assim.</p>';
-    else if(D.size)h+=`<h3>Ir direto para a página</h3><div class="svs">${[...D].map(([id,u])=>a(u,esc(I.get(id).n),'sim'+(m.has(id)?' meu':''))).join('')}</div><p class="me">O título tem página nestes serviços, mas ela pode não estar liberada no Brasil.</p>`;
+    else if(D.size)h+=`<h3>Página do título, sem confirmar o Brasil</h3><div class="svs">${[...D].map(([id,u])=>a(u,esc(I.get(id).n),'sim'+(m.has(id)?' meu':''))).join('')}</div><p class="me">Estes serviços têm uma página do título em algum país. A lista não é completa: pode faltar serviço, e algum destes pode não ter no Brasil. Para ter certeza, use o botão abaixo.</p>`;
     else if(R.on)h+='<p class="me">Procurando a página em cada serviço…</p>';
     if(!R.b)h+=`<p>${a(jw(t),'Ver quem tem no Brasil, com preços','jw')}</p>`;
     h+=`<h3>Procurar em cada serviço</h3>${f.y&&f.y<=1931&&!f.tipo?`<p class="me">Filme de ${f.y}, em domínio público</p><div class="svs">${a('https://archive.org/search?query='+e(`title:(${f.t}) AND mediatype:movies`),'Internet Archive','sim')}</div>`:''}`;
