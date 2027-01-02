@@ -1,16 +1,16 @@
-/* Estreias com trailer oficial. id: vídeo no YouTube; d: data no Brasil; o: onde; cine: também passa no cinema; prev: data sujeita a mudar */
+/* Estreias com trailer oficial. id: vídeo no YouTube; d: data no Brasil; o: onde; cine: também passa no cinema; prev: data sujeita a mudar; cc: falado em outra língua, pede legenda */
 DB.trailers=[
 {y:'ggoZGCQ5d98',t:'The Pitt, 3ª temporada',d:'2027-01-07',o:'HBO Max',tp:'serie',g:['Drama'],s:'Mais um plantão no pronto-socorro de Pittsburgh, com uma hora de história por episódio. Sai um episódio por quinta.'},
-{y:'eokBqEFiVHs',t:'INK',d:'2027-01-08',o:'Netflix',tp:'filme',g:['Drama','Biografia'],s:'Danny Boyle conta como um jornal britânico virou o tabloide que todo mundo lia. Com Jack O’Connell e Guy Pearce.'},
+{y:'eokBqEFiVHs',cc:1,t:'INK',d:'2027-01-08',o:'Netflix',tp:'filme',g:['Drama','Biografia'],s:'Danny Boyle conta como um jornal britânico virou o tabloide que todo mundo lia. Com Jack O’Connell e Guy Pearce.'},
 {y:'QJimPzNc3gQ',t:'Seu Amigão da Vizinhança Homem-Aranha, 2ª temporada',d:'2027-01-13',o:'Disney+',tp:'serie',g:['Animação','Ação','Aventura'],s:'Peter Parker volta para a escola, para o uniforme e para problemas maiores.'},
 {y:'jy0NgWXV__A',t:'Criminal: Herança do Crime',d:'2027-01-13',o:'Prime Video',tp:'serie',g:['Crime','Suspense'],s:'Dos quadrinhos: famílias, assaltos e dívidas antigas. A segunda parte chega em 27 de janeiro.'},
-{y:'NfLQuTFmaMU',t:'O Problema dos 3 Corpos, 2ª temporada',d:'2027-01-14',o:'Netflix',tp:'serie',g:['Ficção científica','Drama','Mistério'],s:'A invasão alienígena está a caminho, e a humanidade precisa se preparar sem que o inimigo descubra o plano.'},
+{y:'NfLQuTFmaMU',cc:1,t:'O Problema dos 3 Corpos, 2ª temporada',d:'2027-01-14',o:'Netflix',tp:'serie',g:['Ficção científica','Drama','Mistério'],s:'A invasão alienígena está a caminho, e a humanidade precisa se preparar sem que o inimigo descubra o plano.'},
 {y:'DpDuIk5tseI',t:'O Assalto',d:'2027-01-15',o:'Netflix',tp:'filme',g:['Crime','Suspense'],s:'Fernando Meirelles dirige Denzel Washington e Robert Pattinson em um roubo a banco cheio de jogo duplo.'},
 {y:'RZJESu4WBAA',t:'Samurai de Olhos Azuis, 2ª temporada',d:'2027-01-19',o:'Netflix',tp:'serie',g:['Animação','Ação','Drama'],s:'A vingança de Mizu sai do Japão e vai para Londres.'},
 {y:'pjYzHZmChSY',t:'Bloodaxe',d:'2027-01-20',o:'Prime Video',tp:'serie',g:['História','Ação','Drama'],s:'Do criador de Vikings: irmãos disputam o trono, e só um fica com ele.'},
 {y:'eMd4gEGYLWc',t:'Ahsoka, 2ª temporada',d:'2027-01-20',o:'Disney+',tp:'serie',g:['Ficção científica','Aventura','Ação'],s:'Ahsoka Tano volta com dois episódios de uma vez na estreia.'},
-{y:'XdwYVCLWmqI',t:'Nossa Culpa: Londres',d:'2027-01-22',o:'Prime Video',tp:'filme',g:['Romance','Drama'],s:'O capítulo final da história de Noah e Nick na versão londrina.'},
-{y:'g79GPZSQHBk',t:'Neuromancer',d:'2027-01-22',o:'Apple TV',tp:'serie',g:['Ficção científica','Suspense'],s:'O livro que definiu o cyberpunk vira série: um hacker em queda entra em um golpe contra uma dinastia poderosa.'},
+{y:'XdwYVCLWmqI',cc:1,t:'Nossa Culpa: Londres',d:'2027-01-22',o:'Prime Video',tp:'filme',g:['Romance','Drama'],s:'O capítulo final da história de Noah e Nick na versão londrina.'},
+{y:'g79GPZSQHBk',cc:1,t:'Neuromancer',d:'2027-01-22',o:'Apple TV',tp:'serie',g:['Ficção científica','Suspense'],s:'O livro que definiu o cyberpunk vira série: um hacker em queda entra em um golpe contra uma dinastia poderosa.'},
 {y:'Ahk65J-8tkA',t:'Nárnia: O Sobrinho do Mago',d:'2027-02-11',o:'Cinema',dep:['2027-04-02','Netflix'],tp:'filme',g:['Fantasia','Aventura','Família'],s:'Greta Gerwig conta como Nárnia começou.'},
 {y:'iZAnuawgo6E',t:'Jumanji: Mundo Real',d:'2027-01-07',o:'Cinema',tp:'filme',g:['Aventura','Comédia','Ação'],s:'Desta vez é o jogo que sai para o nosso mundo. Com Dwayne Johnson, Kevin Hart e Jack Black.'},
 {y:'SoS1Qt2ijSg',t:'Filhos de Sangue e Osso',d:'2027-01-14',o:'Cinema',tp:'filme',g:['Fantasia','Aventura','Ação'],s:'Do livro de Tomi Adeyemi: um reino inspirado na África Ocidental, onde a magia foi proibida.'},
@@ -19,6 +19,6 @@ DB.trailers=[
 {y:'ggUQkvR6jCk',t:'A Era do Gelo: Mundo de Lava',d:'2027-01-28',o:'Cinema',tp:'filme',g:['Animação','Comédia','Família'],s:'Manny, Sid, Diego e Ellie entre dinossauros e lava.'},
 {y:'MI4ft4z1tT0',t:'Sonic 4: O Filme',d:'2027-03-18',o:'Cinema',tp:'filme',g:['Aventura','Comédia','Família'],s:'Amy Rose entra para o time de Sonic, Tails, Knuckles e Shadow.'},
 {y:'NcB0h2bB_0Y',t:'Godzilla e Kong: Supernova',d:'2027-03-25',o:'Cinema',tp:'filme',g:['Ação','Ficção científica'],s:'Todo reinado chega ao fim, até o dos dois maiores monstros do planeta.'},
-{y:'7oYf2LOnWEc',t:'A Lenda de Zelda',d:'2027-04-29',o:'Cinema',tp:'filme',g:['Fantasia','Aventura'],s:'O jogo da Nintendo ganha o primeiro filme com atores.'},
+{y:'7oYf2LOnWEc',cc:1,t:'A Lenda de Zelda',d:'2027-04-29',o:'Cinema',tp:'filme',g:['Fantasia','Aventura'],s:'O jogo da Nintendo ganha o primeiro filme com atores.'},
 {y:'37ceCVo9vV8',t:'Star Wars: Starfighter',d:'2027-05-27',o:'Cinema',tp:'filme',g:['Ficção científica','Aventura'],s:'Ryan Gosling estrela uma história nova, sem depender dos outros filmes da saga.'},
 {y:'NFZ3ZDWf0Uk',t:'Shrek 5',d:'2027-06-24',o:'Cinema',prev:1,tp:'filme',g:['Animação','Comédia','Família'],s:'Shrek, Fiona e Burro voltam, agora com os filhos já crescidos.'}];
