@@ -239,3 +239,6 @@ body[data-v=trailers] footer:not(.fp){display:none}
 .sas{margin-top:22px}.sas summary{cursor:pointer;font-weight:600;padding:8px 0}.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px}.svc .cx{display:flex;gap:8px;align-items:center;min-height:36px}
 
 .topo .w{width:min(1640px,100%)}@media(max-width:1599px){#exporta{display:none}.topo .w{width:min(1420px,100%)}}
+.ac .cpt{display:none}#ls .ac{flex-wrap:wrap}#ls .visto .cpt{display:block;flex:1 0 100%}dialog.p:has(.ptl){width:min(780px,calc(100vw - 24px))}
+.ptl{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;align-items:start}.ptl canvas{width:100%;height:auto;max-height:78dvh;object-fit:contain;border-radius:10px;background:var(--linha);aspect-ratio:9/16}.pt-i{cursor:pointer;justify-self:start}.pt-i:focus-within{outline:3px solid var(--link);outline-offset:2px}
+@media(max-width:640px){.ptl{grid-template-columns:minmax(0,1fr)}.ptl canvas{max-height:52dvh;width:auto;justify-self:center;max-width:100%}}
