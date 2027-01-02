@@ -23,7 +23,7 @@ const DES={ // ilustração por gênero, para quem não tem pôster (ou enquanto
 Object.assign(DES,{12:DES[2],18:DES[6],19:DES[0],11:DES[9],22:DES[14],20:DES[21]});
 const COR=[['var(--des)','var(--sdes)'],['var(--verm)','var(--dv)'],['var(--sdes)','var(--des)'],['var(--clara)','var(--sdes)'],['var(--verm2)','var(--dv)']];
 const desenho=f=>{const g=[3,17,10,16,9,8,5,1,6,4,7,2,12,13,14,22,15,0].find(x=>f.g[0]===x)??f.g.find(x=>DES[x])??21,[a,b]=COR[(f.t.length*7+f.y)%5];return`<svg viewBox="0 0 120 180" aria-hidden="true" style="background:${a};fill:${b};--f:${a}"><g transform="translate(0 -4)">${DES[g]}</g></svg><span class="nome" style="background:${b};color:${a}">`};
-const po=(f,g)=>{const u=poster(f,g);return`<span class="po" data-p="${esc(f.k)}">${desenho(f)}${esc(T(f))}</span>${u?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`};
+const po=(f,g)=>{const u=poster(f,g);return`<span class="po${visto(f)?' ja':''}" data-p="${esc(f.k)}">${desenho(f)}${esc(T(f))}</span>${u?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`};
 let fOk=0,fNo=0;
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG'){fOk++;$('#bloq')?.remove()}},true);
 document.addEventListener('error',e=>{if(e.target.tagName!=='IMG')return;e.target.remove();if(++fNo===8&&!fOk){const d=document.createElement('p');d.id='bloq';d.textContent='As fotos dos filmes não estão chegando aqui. Se você abriu dentro de um aplicativo, abra no Chrome, com internet.';document.querySelector('.topo').after(d)}},true);
@@ -41,7 +41,7 @@ document.addEventListener('completado',e=>{for(const f of e.detail){const k=CSS.
 /* ---- ações de perfil ---- */
 function precisa(){if(P())return true;telaConta('Para guardar o que você viu, quer ver e achou dos filmes, entre no seu perfil. É grátis e fica só neste navegador.');return false}
 function marcar(f,c={}){const x=P().filmes[f.k]||(P().filmes[f.k]={});Object.assign(x,c);x.u=Date.now();lembrar(f);if(c.v){x.d=x.d||Date.now();const q=P().listas[0].f,i=q.indexOf(f.k);if(i>=0)q.splice(i,1)}if(!x.v&&!x.c&&!x.n)delete P().filmes[f.k];salvar();repintar(f)}
-function repintar(f){const k=CSS.escape(f.k);$$(`[data-c="${k}"]`).forEach(e=>e.classList.toggle('visto',visto(f)));$$(`[data-k="${k}"]`).forEach(b=>{const v=b.dataset.a==='visto'?visto(f):b.dataset.a==='quer'?quer(f):null;if(v!=null)b.setAttribute('aria-pressed',v)})}
+function repintar(f){const k=CSS.escape(f.k);$$(`[data-c="${k}"]`).forEach(e=>e.classList.toggle('visto',visto(f)));$$(`[data-p="${k}"]`).forEach(e=>e.classList.toggle('ja',visto(f)));$$(`[data-k="${k}"]`).forEach(b=>{const v=b.dataset.a==='visto'?visto(f):b.dataset.a==='quer'?quer(f):null;if(v!=null)b.setAttribute('aria-pressed',v)})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=de(b.dataset.k);if(!f||!precisa())return;e.preventDefault();
   if(b.dataset.a==='visto'){const v=!visto(f);marcar(f,v?{v:1}:{v:0,n:0});avisar(v?'Marcado como já visto':'Desmarcado')}
   if(b.dataset.a==='quer'){const L=P().listas[0].f,i=L.indexOf(f.k);i<0?L.unshift(f.k):L.splice(i,1);lembrar(f);salvar();repintar(f);avisar(i<0?'Guardado em Quero ver':'Tirado de Quero ver')}
