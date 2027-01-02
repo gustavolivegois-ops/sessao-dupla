@@ -88,6 +88,8 @@ input[type=range].fx1{width:100%;min-height:36px;accent-color:var(--verm)}
 @media(max-width:560px){.tipos>span{width:100%}.tipos .chips{width:100%;flex-wrap:nowrap}.tipo{flex:1;padding:8px 8px;font-size:.84rem;justify-content:center;gap:7px}}
 /* pôster */
 .po{display:block;position:relative;aspect-ratio:2/3;background:var(--verm2);color:#ffe9a8;border-radius:5px;overflow:hidden;width:100%}
+.po.ja::after{content:"✓ assistido";position:absolute;right:5px;top:5px;z-index:2;font:600 .66rem/1 Instr,sans-serif;padding:4px 6px;border-radius:99px;background:rgba(20,8,8,.72);color:#fff;pointer-events:none}
+.sug .po.ja::after,.mini .po.ja::after,.slot .po.ja::after,.cubo .po.ja::after{content:"✓";right:2px;top:2px;padding:2px 4px;font-size:.6rem}.gp .po.ja::after{content:none}
 .po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .po svg{position:absolute;inset:0;width:100%;height:100%}.po svg .f{fill:var(--f)}
 .po .nome{position:absolute;inset:auto 0 0;padding:6% 8%;max-height:46%;overflow:hidden;font:400 clamp(.6rem,1em,1.05rem)/1.15 Dela;display:block;overflow-wrap:anywhere;hyphens:auto;text-align:left}
