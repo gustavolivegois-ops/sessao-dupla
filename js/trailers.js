@@ -74,6 +74,5 @@ const Tr=(()=>{
     app.innerHTML=`<div class="trl"><h1 class="sr">Trailers de estreias</h1><div class="trt"><div class="chips rol" role="group" aria-label="O que mostrar">${[['tudo','Tudo'],['streaming','Streaming'],['cinema','Cinema'],['anime','Animes']].map(([k,n])=>`<button class="chip" data-f="${k}" aria-pressed="${fil===k}">${n}</button>`).join('')}<button class="chip" id="tr-ag"></button><button class="chip" id="tr-al">Meu algoritmo</button></div></div><div class="trs" tabindex="0" aria-label="Trailers, um por vez"></div></div>`;
     $$('[data-f]',app).forEach(b=>b.onclick=()=>{fil=b.dataset.f;$$('[data-f]',app).forEach(x=>x.setAttribute('aria-pressed',x===b));if(fil==='anime'&&!animes){fechar();$('.trs').innerHTML='<p style="padding:30px">Buscando os animes…</p>';pegarAnimes().catch(()=>avisar('O AniList não respondeu. Tente de novo em instantes.')).finally(()=>fil==='anime'&&$('.trs')&&abrir())}else abrir()});
     $('#tr-ag').onclick=telaAgenda;$('#tr-al').onclick=telaAlg;contar();abrir();pegarAnimes().catch(()=>{})}
-  const paraTurma=gs=>todos().filter(i=>faltam(i.d)>=0).map(i=>[i.g.filter(g=>gs.includes(g)).length+Alg.gosto(i.g,i.tp,i.o)*.5+Math.exp(-faltam(i.d)/20),i]).sort((a,b)=>b[0]-a[0])[0]?.[1];
-  return{tela,paraTurma,conta,ext,guardar,tem:id=>!!ag()[id]};
+  return{tela};
 })();

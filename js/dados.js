@@ -9,7 +9,7 @@ const PAIS={'EUA':'en','Reino Unido':'en','France':'fr','Germany':'de','West Ger
 const PT=LS.get('sd.pt',{}); // cache dos títulos: chave -> [título, direção, wiki pt, wiki en, imdb, pôster]
 let ptSujo=false;
 function mk(a,i){
-  const f={i,t:a[0],y:a[1],g:a[2],d:a[3],th:a[4],ir:a[5],iv:a[6],im:a[7]?'tt'+a[7]:'',m:a[8],c:a[9],p:a[10],o:a[11]||null,s:a[12]||'',lang:a[13]||PAIS[a[9]]||'',r:a[14]||0,v:a[15]||0,pt:a[16]||'',dt:a[17]||0};
+  const f={i,t:a[0],y:a[1],g:a[2],d:a[3].replace(/\. (It|Its|It's|The|A|This|In|The di)$/,''),th:a[4],ir:a[5],iv:a[6],im:a[7]?'tt'+a[7]:'',m:a[8],c:a[9],p:a[10],o:a[11]||null,s:a[12]||'',lang:a[13]||PAIS[a[9]]||'',r:a[14]||0,v:a[15]||0,pt:a[16]||'',dt:a[17]||0};
   let k=f.s||f.im||norm(f.t)+'~'+f.y;if(POR.has(k))k+='~'+i;
   f.k=k;POR.set(k,i);
   f.sc=f.v?(f.r*2*f.v+6.4*60)/(f.v+60):(f.iv?(f.ir*f.iv+5.8*2500)/(f.iv+2500):5);
