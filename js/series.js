@@ -6,20 +6,25 @@ function novoX(o){const f=Object.assign({i:-1,t:'',y:0,g:[],gs:[],d:'',th:[],ir:
   // dados de fora (links, cópias, serviços): só entram nos tipos esperados
   for(const c of['y','nt','ep','mal','al','pop','fontes','mem'])if(f[c]!=null)f[c]=Number.isFinite(+f[c])?+f[c]:0;for(const c of['t','pt','alt','im','x','ca','c'])f[c]=typeof f[c]==='string'?f[c].slice(0,c==='x'?900:200):'';f.gs=(Array.isArray(f.gs)?f.gs:[]).filter(x=>typeof x==='string'&&/^[\p{L} ]{2,30}$/u.test(x)).slice(0,12);if(!/^https:\/\/[^\s"'<>]+$/.test(f.img))f.img='';if(f.im&&!/^tt\d+$/.test(f.im))f.im='';if(f.tvm)f.tvm=+f.tvm||0;f.g=[...new Set(f.gs.map(x=>GG[x]).filter(x=>x!=null))];if(!f.g.length)f.g=[21];const c=PT[f.k];if(c&&c[0]&&!f.pt&&f.tipo==='serie')f.pt=c[0];X.set(f.k,f);XT[f.tipo].push(f);return f}
 const notaX=f=>{f.sc=f.nt?(f.nt*f.pop+6.4*30)/(f.pop+30):4;return f};
-ARQ.anime='data/animes.js';ARQ.serie='data/series.js';
+ARQ.anime='data/animes.js?v=2';ARQ.anime2='data/animes-2.js?v=2';ARQ.serie='data/series.js';
+/* anime é anime, série é série: AS diz qual anime é cada título que antes aparecia como série */
+const AS=new Map(DB.animeDeSerie.map(([k,m])=>['tv:'+k,'an:'+m])),certaK=k=>AS.get(k)||k;
+const ehAnime=(gs,lg)=>gs.includes('Anime')&&(!lg||/^(Japanese|Chinese|Korean)$/.test(lg))||lg==='Japanese'&&gs.includes('Animação');
 /* séries que já vêm no site */
 function iniciarSeries(){if(XT.serie.length)return;DB.serie.forEach((a,i)=>{const k='tv:'+(a[6]||a[10]||norm(a[0]));a.f=X.get(k)||notaX(novoX({k,tipo:'serie',t:a[0],y:a[1],gs:a[2].map(g=>DB.GS[g]),nt:a[3],votos:a[4],pop:a[6]?55+Math.min(45,Math.log10(1+a[4])*7):Math.min(60,Math.log10(1+a[4])*13),img:a[5],im:a[6],x:a[7],ca:a[8],c:a[9],s:a[10]}))})}
 const DES_PT=new Set(['Ataque dos Titãs','A Voz do Silêncio','Frieren e a Jornada para o Além','O Túmulo dos Vagalumes','O Jardim das Palavras','O Mundo dos Pequeninos','Sussurro do Coração','A Garota que Salta Através do Tempo','Ponyo: Uma Amizade que Veio do Mar','A Branca de Neve com Cabelos Ruivos']);
-async function carregarAnimes(){if(DB.animeOk)return;await carregar('anime');if(DB.animeOk)return;DB.animeOk=true;const guard=[...XT.anime];XT.anime.length=0;
+async function carregarAnimes(){if(DB.animeOk)return;await Promise.all([carregar('anime'),carregar('anime2')]);if(DB.animeOk)return;DB.animeOk=true;DB.anime.push(...DB.anime2);DB.anime2=null;const guard=[...XT.anime];XT.anime.length=0;
   DB.anime.forEach(a=>{const k='an:'+(a[6]||(a[7]?'a'+a[7]:norm(a[0])));const p=a[10]&&DES_PT.has(a[10])?a[10]:'';X.delete(k);
-    const f=novoX({k,tipo:'anime',t:a[9]||a[0],y:a[1],est:a[13],fmt:a[2],ep:a[3],nt:a[4],img:a[5].startsWith('~')?'https://cdn.myanimelist.net/images/anime/'+a[5].slice(1):a[5],mal:a[6],al:a[7],gs:a[8].map(g=>DB.GA[g]),pt:p,alt:[a[9]?a[0]:'',a[10]&&a[10]!==p?a[10]:''].filter(Boolean).join(' / '),fontes:a[11],mem:a[12],ar:a[14]});f.pop=f.fontes*5+Math.min(50,f.mem/16000);notaX(f)});DB.anime=null;guard.forEach(g=>X.has(g.k)||(X.set(g.k,g),XT.anime.push(g)))}
+    const f=novoX({k,tipo:'anime',t:a[9]||a[0],y:a[1],est:a[13],fmt:a[2],ep:a[3],nt:a[4],img:a[5].startsWith('~')?'https://cdn.myanimelist.net/images/anime/'+a[5].slice(1):a[5],mal:a[6],al:a[7],gs:a[8].map(g=>DB.GA[g]),pt:p,alt:[a[9]?a[0]:'',a[10]&&a[10]!==p?a[10]:''].filter(Boolean).join(' / '),fontes:a[11],mem:a[12],ar:a[14]});f.pop=f.fontes*5+Math.min(50,f.mem/16000)+(f.nt||0)*.6;notaX(f)});DB.anime=null;guard.forEach(g=>X.has(g.k)||(X.set(g.k,g),XT.anime.push(g)))}
 /* ---- TVmaze: vai enchendo a base e guarda no navegador ---- */
 const GTV={'Drama':'Drama','Comedy':'Comédia','Crime':'Crime','Thriller':'Suspense','Action':'Ação','Adventure':'Aventura','Fantasy':'Fantasia','Science-Fiction':'Ficção científica','Horror':'Terror','Mystery':'Mistério','Romance':'Romance','Family':'Família','History':'História','War':'Guerra','Western':'Faroeste','Music':'Música','Sports':'Esporte','Medical':'Médica','Legal':'Jurídica','Supernatural':'Sobrenatural','Espionage':'Espionagem','Children':'Infantil','Anime':'Anime','Travel':'Viagem','Food':'Culinária','Nature':'Natureza'};
 const TTV={'Reality':'Reality','Documentary':'Documentário','Animation':'Animação','Talk Show':'Programa de entrevistas','Game Show':'Jogos'};
 const compacta=s=>[s.id,s.name,+(s.premiered||'').slice(0,4)||0,[...new Set([TTV[s.type],...s.genres.map(g=>GTV[g])].filter(Boolean))],s.rating?.average||0,s.weight||0,(s.image?.medium||'').replace('https://static.tvmaze.com/uploads/images/medium_portrait/',''),s.externals?.imdb||'',(s.network?.country||s.webChannel?.country)?.code||'',s.language||'',s.status==='Running'?1:0,(s.network||s.webChannel)?.name||''];
 const adulto=s=>s.genres?.includes('Adult');
 let porNome=null;
-function porTV(a){ // junta com o que já existe pelo código do IMDb ou pelo nome
+function porTV(a,forcar){ // animes do TVmaze ficam de fora: a aba Animes já tem a base dela
+  if(!forcar&&(AS.has('tv:'+a[7])||ehAnime(a[3],a[9])))return null;if(a[3].includes('Anime'))a[3]=a[3].map(g=>g==='Anime'?'Animação':g).filter((g,i,L)=>L.indexOf(g)===i);
+  // junta com o que já existe pelo código do IMDb ou pelo nome
   if(!porNome){porNome=new Map();XT.serie.forEach(f=>porNome.has(norm(f.t))||porNome.set(norm(f.t),f))}
   let f=X.get('tv:'+a[7])||X.get('tv:'+a[0]);if(!f){const z=porNome.get(norm(a[1]));if(z&&!z.tvm&&(!z.im||!a[7])&&(!z.y||!a[2]||Math.abs(z.y-a[2])<2))f=z}
   const img=a[6]?'https://static.tvmaze.com/uploads/images/medium_portrait/'+a[6]:'';
@@ -32,20 +37,20 @@ async function encherTV(){
   if(TV.on||TV.fim)return;TV.on=true;let d=null,tem=new Map();
   try{d=await bd();const g=n=>new Promise((ok,no)=>{const r=d.transaction('p').objectStore('p')[n]();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});const[k,v]=await Promise.all([g('getAllKeys'),g('getAll')]);k.forEach((x,i)=>tem.set(x,v[i]))}catch{}
   const velho=(tem.get('quando')||0)<Date.now()-30*864e5;let n=0;
-  for(const[k,v]of tem)if(typeof k==='number'){v.forEach(porTV);if(++n%60===0)await new Promise(r=>setTimeout(r))}
+  for(const[k,v]of tem)if(typeof k==='number'){v.forEach(a=>porTV(a));if(++n%60===0)await new Promise(r=>setTimeout(r))}
   const ult=tem.get('ultima')||0;let p=0,falha=0;TV.ouvir?.();
   const busca=async q=>{const r=await fetch('https://api.tvmaze.com/shows?page='+q);if(r.status===404)return null;if(!r.ok)throw r.status;return(await r.json()).filter(s=>!adulto(s)).map(compacta)};
   while(!TV.fim){
     while(tem.has(p)&&!(velho&&ult&&p>=ult-2))p++;
     if(ult&&p>ult&&!velho){TV.fim=true;break}
     try{const L=await busca(p);falha=0;if(!L){TV.fim=true;try{const s=d.transaction('p','readwrite').objectStore('p');s.put(p-1,'ultima');s.put(Date.now(),'quando')}catch{}break}
-      L.forEach(porTV);tem.set(p,1);try{d.transaction('p','readwrite').objectStore('p').put(L,p)}catch{}p++;TV.pag=p;if(p%4===0||p<4)TV.ouvir?.()}
+      L.forEach(a=>porTV(a));tem.set(p,1);try{d.transaction('p','readwrite').objectStore('p').put(L,p)}catch{}p++;TV.pag=p;if(p%4===0||p<4)TV.ouvir?.()}
     catch{if(++falha>4){TV.on=false;TV.ouvir?.();return}await new Promise(r=>setTimeout(r,4000*falha))}
     await new Promise(r=>setTimeout(r,650));
   }
   TV.on=false;TV.ouvir?.();
 }
-async function buscarSerieOnline(q){const r=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q));if(!r.ok)return[];return(await r.json()).map(x=>x.show).filter(s=>!adulto(s)).map(s=>porTV(compacta(s)))}
+async function buscarSerieOnline(q){const r=await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q));if(!r.ok)return[];return(await r.json()).map(x=>x.show).filter(s=>!adulto(s)).map(s=>porTV(compacta(s))).filter(Boolean)}
 /* ---- AniList: listas ao vivo ---- */
 const GAL={'Action':'Ação','Adventure':'Aventura','Comedy':'Comédia','Drama':'Drama','Fantasy':'Fantasia','Sci-Fi':'Ficção científica','Romance':'Romance','Slice of Life':'Cotidiano','Sports':'Esporte','Mystery':'Mistério','Horror':'Terror','Supernatural':'Sobrenatural','Psychological':'Psicológico','Thriller':'Suspense','Mecha':'Mecha','Music':'Música','Mahou Shoujo':'Magia'},alc=new Map();
 async function anilist(tipo){
@@ -58,12 +63,25 @@ async function anilist(tipo){
     if(!j.pageInfo.hasNextPage)break}
   alc.set(tipo,L);return L;
 }
+/* ---- o que foi marcado como série e é anime muda de lugar, com nota, resenha e data ---- */
+function trocasAnime(){const p=P();if(!p)return null;const M=new Map(),talvez=[],visto_=new Set(),olha=k=>{if(typeof k!=='string'||!k.startsWith('tv:')||visto_.has(k))return;visto_.add(k);if(AS.has(k))M.set(k,AS.get(k));else{const o=p.itens?.[k]||X.get(k);if(o&&!arrumarAnimes.nao.has(k)&&ehAnime(o.gs||[],X.get(k)?.lg||''))talvez.push([k,o])}};
+  Object.keys(p.filmes).forEach(olha);p.listas.forEach(l=>l.f.forEach(olha));Object.values(p.rank||{}).forEach(r=>r.forEach(olha));for(const c of['pular','roda','obr','semRank'])if(Array.isArray(p[c]))p[c].forEach(olha);return M.size||talvez.length?[M,talvez]:null}
+async function arrumarAnimes(){const z=trocasAnime();if(!z)return false;const[M,talvez]=z,p=P();await carregarAnimes().catch(()=>{});if(P()!==p)return false;
+  if(talvez.length&&DB.animeOk){const I=new Map();for(const f of XT.anime)for(const t of[f.t,f.pt,...(f.alt||'').split(' / ')]){const n=norm(t||'');if(n)(I.get(n)||I.set(n,[]).get(n)).push(f)}for(const[k,o]of talvez){const c=[o.t,o.pt].flatMap(t=>I.get(norm(t||''))||[]).sort((a,b)=>(a.fmt>0)-(b.fmt>0)||(o.y?Math.abs(a.y-o.y)-Math.abs(b.y-o.y):0)||b.pop-a.pop)[0];c&&(!o.y||!c.y||Math.abs(c.y-o.y)<3)?M.set(k,c.k):arrumarAnimes.nao.add(k)}}
+  if(!M.size)return false;const un=L=>[...new Set(L.map(k=>M.get(k)||k))];
+  for(const[k,n]of M){const x=p.filmes[k];if(x){const y=p.filmes[n];delete p.filmes[k];const novo=!y||(x.u||x.d||0)>=(y.u||y.d||0),a=novo?x:y,b=novo?y:x;p.filmes[n]={...b,...a,v:a.v||b?.v,n:a.n||b?.n||0,c:a.c||b?.c||''};if(!p.filmes[n].n)delete p.filmes[n].n;if(!p.filmes[n].c)delete p.filmes[n].c}
+    if(p.itens?.[k]){const o=p.itens[k];delete p.itens[k];if(!p.itens[n])p.itens[n]={...o,tvm:0}}}
+  p.listas.forEach(l=>{l.f=un(l.f)});const R=p.rank||{},vao=(R.serie||[]).filter(k=>M.has(k)).map(k=>M.get(k));if(R.serie)R.serie=R.serie.filter(k=>!M.has(k));
+  if(vao.length){const A=meuRank('anime');for(const k of vao)if(!A.includes(k)&&!p.filmes[k]?.n)A.push(k)}
+  for(const c of['pular','roda','obr'])if(Array.isArray(p[c]))p[c]=un(p[c]);if(Array.isArray(p.semRank))p.semRank=p.semRank.filter(k=>!M.has(k));for(const k of M.keys()){const f=X.get(k);if(f){X.delete(k);XT.serie=XT.serie.filter(x=>x!==f)}} // tirado do ranking de séries não é tirado do de animes
+  for(const n of M.values()){const f=X.get(n);if(f)lembrar(f)}encherRanks();salvar();return true}
+arrumarAnimes.nao=new Set();
 /* ---- guardar e recuperar itens do perfil ---- */
 const itG=()=>LS.get('sd.itens',{});
 const lembrar=f=>{if(!f.tipo)return;const o={t:f.t,y:f.y,img:f.img,nt:f.nt,im:f.im,gs:f.gs,pt:f.pt,tvm:f.tvm||0};if(P())(P().itens||(P().itens={}))[f.k]=o;else{const g=itG();g[f.k]=o;LS.set('sd.itens',g)}};
 const doPerfil=k=>{if(!/^(tv|an):/.test(k))return null;const o=P()?.itens?.[k]||itG()[k];return o?novoX({...o,k,tipo:k.startsWith('an:')?'anime':'serie',img:/^https:\/\//.test(o.img)?o.img:''}):null};
 async function garantir(ks){const f=ks.filter(k=>!X.has(k)&&!doPerfil(k));if(f.some(k=>k.startsWith('an:')))await carregarAnimes().catch(()=>{});
-  await Promise.all(f.filter(k=>k.startsWith('tv:')&&!X.has(k)).slice(0,40).map(async k=>{const id=k.slice(3);try{const r=await fetch(/^tt\d+$/.test(id)?'https://api.tvmaze.com/lookup/shows?imdb='+id:/^\d+$/.test(id)?'https://api.tvmaze.com/shows/'+id:'x:');if(r.ok)porTV(compacta(await r.json()))}catch{}}))}
+  await Promise.all(f.filter(k=>k.startsWith('tv:')&&!X.has(k)).slice(0,40).map(async k=>{const id=k.slice(3);try{const r=await fetch(/^tt\d+$/.test(id)?'https://api.tvmaze.com/lookup/shows?imdb='+id:/^\d+$/.test(id)?'https://api.tvmaze.com/shows/'+id:'x:');if(r.ok)porTV(compacta(await r.json()),1)}catch{}}))}
 function buscarX(q,n=8,tipo){q=norm(q);if(!q)return[];const out=[];
   for(const f of tipo?XT[tipo]:[...XT.serie,...XT.anime]){const N=f.nx||(f.nx=[f.t,f.pt,...(f.alt||'').split(' / ')].filter(Boolean).map(norm));let b=0;for(const t of N){const s=t===q||t.replace(/^(the|a|o|os|as) /,'')===q?100:t.startsWith(q)?70:(' '+t).includes(' '+q)?46:0;if(s>b)b=s}if(b)out.push([b+(f.pop||0)*.45+(f.fmt===0?7:0),f])}
   return out.sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
@@ -84,7 +102,7 @@ function telaX(tipo){
   app.innerHTML=`<div class="w pg"><div class="cab"><h1>${an?'Animes':'Séries'}</h1><p id="est" role="status"></p><div class="chips rol">${AB.map(([a,b])=>`<button class="chip" data-aba="${a}">${b}</button>`).join('')}</div>
   <div><a class="b m" href="#/ranking/${tipo}">Montar meu ranking de ${an?'animes':'séries'}</a>${an?' <button class="b s m" id="im">Importar do MyAnimeList ou AniList</button>':''}</div></div>
   <div class="filtros"><label class="r">Nome<input class="campo" type="search" id="q" value="${esc(E.q)}" placeholder="${an?'Ataque dos Titãs':'Breaking Bad'}"></label>
-  <label class="r">Gênero<select class="campo" id="g"><option value="">Todos</option>${op((an?DB.GA:DB.GS).slice().sort((a,b)=>a.localeCompare(b,'pt')).map(x=>[x,x]),E.g)}</select></label>
+  <label class="r">Gênero<select class="campo" id="g"><option value="">Todos</option>${op((an?DB.GA:DB.GS.filter(x=>x!=='Anime')).slice().sort((a,b)=>a.localeCompare(b,'pt')).map(x=>[x,x]),E.g)}</select></label>
   ${an?`<label class="r">Formato<select class="campo" id="p"><option value="">Todos</option>${op(FMT.slice(0,5).map((x,i)=>[String(i),x]),E.p)}</select></label>`:'<label class="r">País<select class="campo" id="p"></select></label>'}
   <label class="r">Década<select class="campo" id="d"><option value="">Todas</option>${op(Array.from({length:9},(_,i)=>String(2020-i*10)).map(x=>[x,x]),E.d)}</select></label>
   <label class="r">Situação<select class="campo" id="st"><option value="">Todas</option>${op([['1','No ar'],['0','Encerrada']],E.st)}</select></label>
